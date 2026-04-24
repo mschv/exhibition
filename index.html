@@ -228,10 +228,11 @@ function loop() {
     }
   }
 
-  // Void pulses: right = expands (closer), left = contracts (further)
+  // Void size always tracks mouseX position so auto-center is visually obvious
   pulseTime += 0.006 + smoothDelta * 0.028;
   const baseVoidR  = Math.sqrt(cx*cx + cy*cy) * 0.14;
-  const voidR = baseVoidR * smoothZoom * (1 + 0.35 * Math.sin(pulseTime));
+  const voidScale  = 0.75 + volFrac * 0.5;
+  const voidR = baseVoidR * voidScale * (1 + 0.35 * Math.sin(pulseTime));
   const v = ctx.createRadialGradient(cx, cy, 0, cx, cy, voidR);
   v.addColorStop(0,   'rgba(0,0,0,1)');
   v.addColorStop(0.6, 'rgba(0,0,0,0.95)');

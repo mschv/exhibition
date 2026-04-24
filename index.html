@@ -101,10 +101,12 @@ window.addEventListener('click', () => bgAudio.play(), { once: true });
 let rawDelta    = 0;
 let smoothDelta = 0;
 let mouseX      = 0;
+let lastMoveTime = Date.now();
 
 window.addEventListener('mousemove', e => {
-  rawDelta = e.movementX;
-  mouseX   = e.clientX;
+  rawDelta     = e.movementX;
+  mouseX       = e.clientX;
+  lastMoveTime = Date.now();
 });
 
 // ─── Resize ────────────────────────────────────────────────────────────────
@@ -190,6 +192,11 @@ function loop() {
   const fade = Math.max(0.025, 0.040 - absDelta * 0.001);
   ctx.fillStyle = `rgba(0,0,0,${fade})`;
   ctx.fillRect(0, 0, W, H);
+
+  // After 30s of no movement, drift mouseX smoothly back to center
+  if (Date.now() - lastMoveTime > 30000) {
+    mouseX += (cx - mouseX) * 0.02;
+  }
 
   const volFrac  = Math.max(0, Math.min(1, mouseX / W));
   bgAudio.volume = volFrac;

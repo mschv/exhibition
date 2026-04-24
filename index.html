@@ -93,7 +93,7 @@ let smoothZoom = 1.0;
 
 // ─── Audio ───────────────────────────────────────────────────────────────────
 const bgAudio = document.getElementById('bgAudio');
-window.addEventListener('click', () => bgAudio.play(), { once: true });
+window.addEventListener('mousemove', () => bgAudio.play(), { once: true });
 
 // ─── Dial ─────────────────────────────────────────────────────────────────────
 // smoothDelta is signed: positive = right turn, negative = left turn.
@@ -193,9 +193,9 @@ function loop() {
   ctx.fillStyle = `rgba(0,0,0,${fade})`;
   ctx.fillRect(0, 0, W, H);
 
-  // After 30s of no movement, drift mouseX smoothly back to center
-  if (Date.now() - lastMoveTime > 30000) {
-    mouseX += (cx - mouseX) * 0.02;
+  // After 10s of no movement, drift mouseX smoothly back to center
+  if (Date.now() - lastMoveTime > 10000) {
+    mouseX += (cx - mouseX) * 0.06;
   }
 
   const volFrac  = Math.max(0, Math.min(1, mouseX / W));

@@ -93,7 +93,7 @@ let smoothZoom = 1.0;
 
 // ─── Audio ───────────────────────────────────────────────────────────────────
 const bgAudio = document.getElementById('bgAudio');
-window.addEventListener('mousemove', () => bgAudio.play(), { once: true });
+window.addEventListener('mousemove', () => bgAudio.play().catch(() => {}), { once: true });
 
 // ─── Dial ─────────────────────────────────────────────────────────────────────
 // smoothDelta is signed: positive = right turn, negative = left turn.
@@ -182,9 +182,10 @@ function loop() {
 
   const absDelta = Math.abs(smoothDelta);
 
-  // Right = faster clockwise, left = counter-clockwise; base speed high enough
-  // for outer rings to complete long sweeping arcs within the persistence window
-  targetSpeedMult  = 1.0 + smoothDelta * 0.28;
+  // Idle sine wave keeps rings visibly shifting even with no mouse input;
+  // mouse movement adds on top of it
+  const idleWave   = 0.5 * Math.sin(Date.now() * 0.0006);
+  targetSpeedMult  = 1.0 + idleWave + smoothDelta * 0.28;
   speedMult       += (targetSpeedMult - speedMult) * 0.05;
 
   // Very slow fade — trails persist ~150–200 frames, turning short arc segments

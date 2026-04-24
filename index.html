@@ -104,9 +104,12 @@ let mouseX      = 0;
 let lastMoveTime = Date.now();
 
 window.addEventListener('mousemove', e => {
-  rawDelta     = e.movementX;
-  mouseX       = e.clientX;
-  lastMoveTime = Date.now();
+  rawDelta = e.movementX;
+  // Only count as real movement if above jitter threshold
+  if (Math.abs(e.movementX) + Math.abs(e.movementY) > 4) {
+    mouseX       = e.clientX;
+    lastMoveTime = Date.now();
+  }
 });
 
 // ─── Resize ────────────────────────────────────────────────────────────────

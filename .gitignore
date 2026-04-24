@@ -1,0 +1,6 @@
+.DS_Store
+.claude/
+.vscode/
+assets/audio_loud.aiff
+assets/audio_norm.aiff
+assets/audio_norm.wav

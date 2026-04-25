@@ -203,20 +203,21 @@ function loop() {
   }
 
   const volFrac  = Math.max(0, Math.min(1, mouseX / W));
-  bgAudio.volume = volFrac;
+  // Base volume from position + movement spike so any motion is immediately audible
+  bgAudio.volume = Math.min(1, volFrac * 0.5 + Math.min(0.5, absDelta * 0.12));
 
   // Zoom: active only during movement; decays back to 1.0 (neutral) at rest
   const zoomFromPos = 0.72 + volFrac * 0.65;
   const targetZoom  = 1.0 + (zoomFromPos - 1.0) * Math.min(1, absDelta * 0.5);
   smoothZoom += (targetZoom - smoothZoom) * 0.04;
 
-  // petalBlend rises with movement and decays smoothly back to 0 at rest
-  const targetPetal = Math.min(1, absDelta * 0.25);
-  petalBlend += (targetPetal - petalBlend) * 0.03;
+  // petalBlend rises quickly with movement and decays back to 0 at rest
+  const targetPetal = Math.min(1, absDelta * 0.5);
+  petalBlend += (targetPetal - petalBlend) * 0.10;
 
   vibTimer += 0.22;
-  const basePetalAmp = petalBlend * 0.65;
-  const vibration    = absDelta * 0.04 * Math.sin(vibTimer);
+  const basePetalAmp = petalBlend * 1.4;
+  const vibration    = absDelta * 0.06 * Math.sin(vibTimer);
   const pulse        = 0.03 * Math.sin(pulseTime * 1.6);
   const petalAmp     = Math.max(0, basePetalAmp + vibration + pulse);
 
